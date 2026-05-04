@@ -1,0 +1,222 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle concentric pattern */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 30%, var(--bg-tertiary) 31%, transparent 32%,
+    transparent 45%, var(--bg-tertiary) 46%, transparent 47%,
+    transparent 60%, var(--bg-tertiary) 61%, transparent 62%,
+    transparent 75%, var(--bg-tertiary) 76%, transparent 77%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Photo ──────────────────── */
+.photoSide {
+  display: flex;
+  justify-content: center;
+}
+
+.photoContainer {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+.photoBg {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-lg);
+}
+
+.photo {
+  position: relative;
+  border-radius: 50%;
+  object-fit: cover;
+  width: 320px;
+  height: 320px;
+  border: 6px solid white;
+  box-shadow: var(--shadow-xl);
+  z-index: 1;
+}
+
+/* ─── Text ───────────────────── */
+.textSide {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.greeting {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.name {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.roleWrapper {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 16px;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cursor {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.bio {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+/* ─── Buttons ────────────────── */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+}
+
+.btnPrimary {
+  background: var(--accent-dark);
+  color: white;
+  box-shadow: 0 4px 16px rgba(26, 26, 46, 0.2);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(26, 26, 46, 0.3);
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--accent-soft);
+}
+
+.btnSecondary:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+/* ─── Socials ────────────────── */
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-soft);
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.socialLink:hover {
+  color: var(--text-primary);
+  background: var(--accent-dark);
+  color: white;
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Responsive ─────────────── */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .photoContainer {
+    width: 240px;
+    height: 240px;
+  }
+
+  .photo {
+    width: 240px;
+    height: 240px;
+  }
+
+  .textSide {
+    align-items: center;
+  }
+
+  .bio { text-align: center; }
+  .buttons { justify-content: center; }
+  .socials { justify-content: center; }
+}
