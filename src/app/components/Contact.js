@@ -33,16 +33,47 @@ const iconMap = { github: GitHubIcon, linkedin: LinkedInIcon, whatsapp: WhatsApp
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-    window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, "_self");
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "b207a139-bec2-4aa0-a434-d9fe4a1b620a",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Contact from ${formData.name}`,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+        setErrorMsg(result.message || "Something went wrong. Please try again.");
+        setTimeout(() => setStatus("idle"), 5000);
+      }
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please check your connection and try again.");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
   };
 
   return (
@@ -73,12 +104,53 @@ export default function Contact() {
                 <textarea id="contact-message" name="message" required rows={5}
                   className={styles.textarea} placeholder="Your message..." value={formData.message} onChange={handleChange} />
               </div>
-              <button type="submit" className={styles.submitBtn} id="contact-submit">
-                Send Message
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
+              <button
+                type="submit"
+                className={`${styles.submitBtn} ${status === "success" ? styles.submitBtnSuccess : ""} ${status === "error" ? styles.submitBtnError : ""}`}
+                id="contact-submit"
+                disabled={status === "sending"}
+              >
+                {status === "sending" && (
+                  <>
+                    Sending...
+                    <span className={styles.spinner} />
+                  </>
+                )}
+                {status === "success" && (
+                  <>
+                    Message Sent!
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </>
+                )}
+                {status === "error" && (
+                  <>
+                    Try Again
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </>
+                )}
+                {status === "idle" && (
+                  <>
+                    Send Message
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                  </>
+                )}
               </button>
+              {status === "success" && (
+                <p className={styles.statusMsg} data-status="success">
+                  ✓ Thank you! Your message has been sent successfully.
+                </p>
+              )}
+              {status === "error" && (
+                <p className={styles.statusMsg} data-status="error">
+                  ✕ {errorMsg}
+                </p>
+              )}
             </form>
           </ScrollReveal>
 
