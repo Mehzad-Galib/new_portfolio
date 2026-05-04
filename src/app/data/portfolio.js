@@ -234,3 +234,28 @@ export const blogs = [
     tags: ["ES6", "JavaScript", "Programming"],
   },
 ];
+
+export const experience = [
+  {
+    role: "Teaching Assistant (TA)",
+    company: "Department of CSE, BUET",
+    period: "Jan 2026 — Present",
+    description:
+      "Working maximum of 20 hours per week. Engaged in Laboratory Report Checking, preparing design studio/lab tutorials, and marking assignments.",
+  },
+  {
+    role: "Research Management Associate",
+    company: "Research and Innovation Center (RIC), CSE, BUET",
+    period: "Feb 2025 — Sep 2025",
+    description:
+      "Worked under EDGE Project (funded by World Bank). Managed day-to-day RIC affairs, facilitated PIs with contract management, and handled recruitment documents.",
+  },
+  {
+    role: "Urban Planning Trainee (Intern)",
+    company: "Rajshahi Development Authority (RDA)",
+    period: "Nov 2022 — Dec 2022",
+    description:
+      "Trained in urban planning and development procedures.",
+  },
+];
+
