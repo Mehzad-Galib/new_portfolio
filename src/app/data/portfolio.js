@@ -5,7 +5,7 @@ export const personalInfo = {
   email: "m.galib.rajjo15@gmail.com",
   whatsapp: "+8801916898722",
   location: "Dhaka, Bangladesh",
-  cvUrl: "/reports/Mehzad_Galib_CV.pdf",
+  cvUrl: "https://drive.google.com/file/d/19MW53hETesFgFkMUZurtFhJeYxFILkxV/view?usp=drive_link",
   bio: `I am Mehzad Galib, currently pursuing MSc in Data Science at Bangladesh University of Engineering and Technology (BUET). My research interests span urban data science, deep learning, and natural language processing. I am passionate about leveraging data-driven approaches to solve real-world problems — from predicting stock markets with neural networks to uncovering hidden patterns in city infrastructure.`,
   stats: [
     { label: "MSc", value: "Data Science", sublabel: "BUET" },
